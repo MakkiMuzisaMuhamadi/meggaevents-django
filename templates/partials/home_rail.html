@@ -1,0 +1,46 @@
+{% load i18n %}
+{% comment %}
+Horizontal, swipeable product row used on the homepage.
+Params: products, title, eyebrow (optional), view_url (optional),
+        accent (optional: coral | teal | gold | violet | magenta), icon (optional FA class),
+        image (optional image url shown as a small round thumb next to the title).
+{% endcomment %}
+<section class="me-section me-accent-{{ accent|default:'coral' }}">
+    <div class="me-container">
+        <div class="me-head">
+            <div class="me-head__text">
+                {% if image %}
+                    <img class="me-head__thumb" src="{{ image }}" alt="" loading="lazy">
+                {% elif icon %}
+                    <span class="me-head__icon"><i class="{{ icon }}"></i></span>
+                {% endif %}
+                <div>
+                    {% if eyebrow %}<span class="me-eyebrow">{{ eyebrow }}</span>{% endif %}
+                    <h2 class="me-title">{{ title }}</h2>
+                </div>
+            </div>
+
+            <div class="me-head__actions">
+                {% if view_url %}
+                <a href="{{ view_url }}" class="me-viewall">
+                    {% trans "View All" %} <i class="fa-solid fa-arrow-right me-flip"></i>
+                </a>
+                {% endif %}
+                <button type="button" class="me-rail-btn" data-rail-dir="prev" aria-label="{% trans 'Previous' %}">
+                    <i class="fa-solid fa-chevron-left me-flip"></i>
+                </button>
+                <button type="button" class="me-rail-btn" data-rail-dir="next" aria-label="{% trans 'Next' %}">
+                    <i class="fa-solid fa-chevron-right me-flip"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="me-rail" data-rail>
+            {% for product in products %}
+            <div class="me-rail__item">
+                {% include "partials/product_card.html" with product=product %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>

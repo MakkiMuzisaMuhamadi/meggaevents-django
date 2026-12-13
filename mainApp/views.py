@@ -14,6 +14,7 @@ from django.template.loader import render_to_string
 from django.utils import timezone
 from django.utils.dateparse import parse_date, parse_time
 from django.utils.html import strip_tags
+from django.utils.translation import get_language
 
 from mainApp.models import (
     ClientLogo,
@@ -131,6 +132,34 @@ def index(request):
     topsales = _featured_items("topsales", 10)
     trending = _featured_items("trending", 10)
 
+    # Products grouped under their category for the homepage rails.
+    # One query for all products, then grouped in Python (capped per category).
+    per_category_limit = 12
+    grouped = {}
+    for product in (
+        Products.objects
+        .filter(is_active=True, category__is_active=True)
+        .select_related("category")
+        .order_by("is_out_of_stock", "-added_at")
+    ):
+        bucket = grouped.setdefault(product.category_id, [])
+        bucket.append(product)
+
+    accents = ["coral", "teal", "violet", "gold", "magenta", "sky"]
+    use_arabic = get_language() == "ar"
+    category_sections = []
+    for category in categories:
+        items = grouped.get(category.id, [])
+        if items:
+            category_sections.append({
+                "category": category,
+                "name": category.name_ar if use_arabic and category.name_ar else category.name,
+                "image_url": category.image.url if category.image else "",
+                "products": items[:per_category_limit],
+                "count": len(items),
+                "accent": accents[len(category_sections) % len(accents)],
+            })
+
     banners = SlideImage.objects.all()
     client_logos = (
         ClientLogo.objects
@@ -139,6 +168,7 @@ def index(request):
     )
     context = {
         "categories": categories,
+        "category_sections": category_sections,
         "newproducts": newproducts,
         "featured_flowers": featured_flowers,
         "rental_items": rental_items,

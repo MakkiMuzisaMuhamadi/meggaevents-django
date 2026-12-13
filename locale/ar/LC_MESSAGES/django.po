@@ -14,8 +14,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
-"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
 
 #: megaevents/settings.py
 msgid "English"
@@ -37,16 +36,11 @@ msgstr "زهور • تأجير للمناسبات • خدمات الحفلات
 msgid "Home"
 msgstr "الرئيسية"
 
-
-
 msgid "Cart"
 msgstr "السلة"
 
-
 msgid "Search"
 msgstr "بحث"
-
-
 
 msgid "Your Cart"
 msgstr "سلتك"
@@ -186,7 +180,9 @@ msgstr "طازج وأنيق"
 msgid "Featured Flowers"
 msgstr "زهور مميزة"
 
-msgid "Beautiful flower arrangements for gifts, weddings, parties, and special moments."
+msgid ""
+"Beautiful flower arrangements for gifts, weddings, parties, and special "
+"moments."
 msgstr "تنسيقات زهور جميلة للهدايا وحفلات الزفاف والمناسبات واللحظات الخاصة."
 
 msgid "For Parties & Events"
@@ -195,8 +191,10 @@ msgstr "للحفلات والمناسبات"
 msgid "Rental Items"
 msgstr "عناصر للإيجار"
 
-msgid "Rent bounce castles, party equipment, decor items, and event essentials."
-msgstr "استأجر النطاطات ومعدات الحفلات وديكورات المناسبات والمستلزمات الأساسية."
+msgid ""
+"Rent bounce castles, party equipment, decor items, and event essentials."
+msgstr ""
+"استأجر النطاطات ومعدات الحفلات وديكورات المناسبات والمستلزمات الأساسية."
 
 msgid "Complete Event Support"
 msgstr "دعم كامل للمناسبات"
@@ -204,7 +202,8 @@ msgstr "دعم كامل للمناسبات"
 msgid "Event Services"
 msgstr "خدمات المناسبات"
 
-msgid "Book event setup, decoration, sound, entertainment, and support services."
+msgid ""
+"Book event setup, decoration, sound, entertainment, and support services."
 msgstr "احجز خدمات تجهيز المناسبات والديكور والصوت والترفيه والدعم."
 
 msgid "Shop Flowers"
@@ -225,8 +224,11 @@ msgstr "بحث ذكي"
 msgid "Find Your Perfect Product"
 msgstr "ابحث عن المنتج المناسب لك"
 
-msgid "Search by product name, category, flowers, rentals, services, or any keyword."
-msgstr "ابحث باسم المنتج أو القسم أو الزهور أو الإيجارات أو الخدمات أو أي كلمة."
+msgid ""
+"Search by product name, category, flowers, rentals, services, or any "
+"keyword."
+msgstr ""
+"ابحث باسم المنتج أو القسم أو الزهور أو الإيجارات أو الخدمات أو أي كلمة."
 
 msgid "Last Name"
 msgstr "اسم العائلة"
@@ -321,7 +323,6 @@ msgstr "العربون"
 msgid "Rental Details"
 msgstr "تفاصيل الإيجار"
 
-
 msgid "Event date and venue are required before adding this item."
 msgstr "تاريخ المناسبة والمكان مطلوبان قبل إضافة هذا العنصر."
 
@@ -337,7 +338,8 @@ msgstr "مدينة المزود"
 msgid "Orders"
 msgstr "الطلبات"
 
-msgid "Manage sales, rental bookings, and service bookings from the main store."
+msgid ""
+"Manage sales, rental bookings, and service bookings from the main store."
 msgstr "إدارة طلبات البيع وحجوزات الإيجار وحجوزات الخدمات من المتجر الرئيسي."
 
 msgid "Customer"
@@ -442,8 +444,12 @@ msgstr "هل أنت متأكد أنك تريد حذف هذا الطلب نهائ
 msgid "Products"
 msgstr "المنتجات"
 
-msgid "For rentals/services, this can be your preferred delivery or contact address."
-msgstr "بالنسبة للإيجارات أو الخدمات، يمكن أن يكون هذا عنوان التسليم أو التواصل المفضل لديك."
+msgid ""
+"For rentals/services, this can be your preferred delivery or contact "
+"address."
+msgstr ""
+"بالنسبة للإيجارات أو الخدمات، يمكن أن يكون هذا عنوان التسليم أو التواصل "
+"المفضل لديك."
 
 msgid "United Arab Emirates"
 msgstr "الإمارات العربية المتحدة"
@@ -463,12 +469,14 @@ msgstr "البحرين"
 msgid "Kuwait"
 msgstr "الكويت"
 
-
 msgid "Order Received Successfully"
 msgstr "تم استلام الطلب بنجاح"
 
-msgid "Order received successfully! Thank you for your request. Our team will contact you shortly to confirm the details."
-msgstr "تم استلام طلبك بنجاح! شكراً لك، سيتواصل معك فريقنا قريباً لتأكيد التفاصيل."
+msgid ""
+"Order received successfully! Thank you for your request. Our team will "
+"contact you shortly to confirm the details."
+msgstr ""
+"تم استلام طلبك بنجاح! شكراً لك، سيتواصل معك فريقنا قريباً لتأكيد التفاصيل."
 
 msgid "Continue Shopping"
 msgstr "متابعة التسوق"
@@ -518,12 +526,15 @@ msgstr "الرائج"
 msgid "View All"
 msgstr "عرض الكل"
 
-
 msgid "Access Denied"
 msgstr "تم رفض الوصول"
 
-msgid "Oops! You do not have permission to access this page. This area is reserved for administrators only."
-msgstr "عذراً! ليس لديك صلاحية للوصول إلى هذه الصفحة. هذه المنطقة مخصصة للمسؤولين فقط."
+msgid ""
+"Oops! You do not have permission to access this page. This area is reserved "
+"for administrators only."
+msgstr ""
+"عذراً! ليس لديك صلاحية للوصول إلى هذه الصفحة. هذه المنطقة مخصصة للمسؤولين "
+"فقط."
 
 msgid "Go to Home Page"
 msgstr "الذهاب إلى الصفحة الرئيسية"
@@ -531,8 +542,12 @@ msgstr "الذهاب إلى الصفحة الرئيسية"
 msgid "Page Not Found"
 msgstr "الصفحة غير موجودة"
 
-msgid "We are sorry, the page you are looking for does not exist. You can return home or search for products."
-msgstr "نعتذر، الصفحة التي تبحث عنها غير موجودة. يمكنك العودة للرئيسية أو البحث عن المنتجات."
+msgid ""
+"We are sorry, the page you are looking for does not exist. You can return "
+"home or search for products."
+msgstr ""
+"نعتذر، الصفحة التي تبحث عنها غير موجودة. يمكنك العودة للرئيسية أو البحث عن "
+"المنتجات."
 
 msgid "Go Back Home"
 msgstr "العودة للرئيسية"
@@ -570,12 +585,176 @@ msgstr "قائمة الرغبات"
 msgid "Your wishlist is empty"
 msgstr "قائمة الرغبات فارغة"
 
-msgid "Save flowers, rentals, and services you like so you can find them later."
+msgid ""
+"Save flowers, rentals, and services you like so you can find them later."
 msgstr "احفظ الزهور والإيجارات والخدمات التي تعجبك لتجدها لاحقاً."
 
 msgid "Explore Products"
 msgstr "استكشاف المنتجات"
 
-
 msgid "Clients"
 msgstr "عملاؤنا"
+
+msgid "Dubai & across the UAE"
+msgstr "دبي وجميع أنحاء الإمارات"
+
+msgid "Everything for your event,"
+msgstr "كل ما تحتاجه لمناسبتك،"
+
+msgid "in one place"
+msgstr "في مكان واحد"
+
+msgid ""
+"Fresh flowers, party rentals and event services for weddings, birthdays and "
+"corporate events."
+msgstr ""
+"زهور طازجة وتأجير مستلزمات الحفلات وخدمات المناسبات للأعراس وأعياد الميلاد "
+"وفعاليات الشركات."
+
+msgid "Trusted suppliers"
+msgstr "موردون موثوقون"
+
+msgid "Hand-picked partners"
+msgstr "شركاء مختارون بعناية"
+
+msgid "Delivery & setup"
+msgstr "توصيل وتركيب"
+
+msgid "On time for your event"
+msgstr "في الوقت المناسب لمناسبتك"
+
+msgid "Clear prices in AED"
+msgstr "أسعار واضحة بالدرهم"
+
+msgid "No hidden fees"
+msgstr "بدون رسوم خفية"
+
+msgid "Easy booking"
+msgstr "حجز سهل"
+
+msgid "Pick your date and venue"
+msgstr "اختر التاريخ والمكان"
+
+msgid "Premium quality"
+msgstr "جودة عالية"
+
+msgid "Fresh and well kept"
+msgstr "طازجة وبحالة ممتازة"
+
+msgid "Arabic & English support"
+msgstr "دعم بالعربية والإنجليزية"
+
+msgid "We are here to help"
+msgstr "نحن هنا لمساعدتك"
+
+msgid "Explore"
+msgstr "اكتشف"
+
+msgid "Shop by category"
+msgstr "تسوق حسب القسم"
+
+msgid "Bouquets & wedding flowers"
+msgstr "باقات وزهور الأعراس"
+
+msgid "Shop now"
+msgstr "تسوق الآن"
+
+msgid "Tents, chairs & bounce castles"
+msgstr "خيام وكراسي ونطاطات"
+
+msgid "Rent now"
+msgstr "استأجر الآن"
+
+msgid "Decor, sound & lighting"
+msgstr "ديكور وصوت وإضاءة"
+
+msgid "Book now"
+msgstr "احجز الآن"
+
+msgid "Just added"
+msgstr "أضيف حديثاً"
+
+msgid "Premium"
+msgstr "فاخر"
+
+msgid "Why Mega Events"
+msgstr "لماذا ميجا إيفنتس"
+
+msgid "Plan less. Celebrate more."
+msgstr "خطط أقل، واحتفل أكثر."
+
+msgid ""
+"From an intimate birthday to a large wedding, we bring flowers, rentals and "
+"services together so you can book everything in one order."
+msgstr ""
+"من عيد ميلاد عائلي إلى حفل زفاف كبير، نجمع لك الزهور والتأجير والخدمات لتحجز"
+" كل شيء في طلب واحد."
+
+msgid "Plan your event"
+msgstr "خطط لمناسبتك"
+
+msgid "Trusted partners"
+msgstr "شركاء موثوقون"
+
+msgid "Suppliers we know and check"
+msgstr "موردون نعرفهم ونتحقق منهم"
+
+msgid "On-time delivery"
+msgstr "توصيل في الموعد"
+
+msgid "Setup before your guests arrive"
+msgstr "التجهيز قبل وصول ضيوفك"
+
+msgid "Fair prices"
+msgstr "أسعار عادلة"
+
+msgid "Clear quotes, no surprises"
+msgstr "عروض أسعار واضحة بلا مفاجآت"
+
+msgid "Fast replies"
+msgstr "رد سريع"
+
+msgid "Talk to us in Arabic or English"
+msgstr "تواصل معنا بالعربية أو الإنجليزية"
+
+msgid "Customer favourites"
+msgstr "المفضلة لدى العملاء"
+
+msgid "Popular now"
+msgstr "الأكثر رواجاً الآن"
+
+msgid "Trusted by our clients"
+msgstr "عملاؤنا يثقون بنا"
+
+msgid "Ready to make your event unforgettable?"
+msgstr "هل أنت مستعد لجعل مناسبتك لا تُنسى؟"
+
+msgid "Browse our collection and book everything you need in a few taps."
+msgstr "تصفح مجموعتنا واحجز كل ما تحتاجه بخطوات بسيطة."
+
+msgid "Browse rentals"
+msgstr "تصفح التأجير"
+
+msgid "Book a service"
+msgstr "احجز خدمة"
+
+msgid "Search flowers, tents, sound systems..."
+msgstr "ابحث عن زهور، خيام، أنظمة صوت..."
+
+msgid "Slide"
+msgstr "شريحة"
+
+msgid "Previous"
+msgstr "السابق"
+
+msgid "Next"
+msgstr "التالي"
+
+msgid "%(counter)s item"
+msgid_plural "%(counter)s items"
+msgstr[0] "لا توجد منتجات"
+msgstr[1] "منتج واحد"
+msgstr[2] "منتجان"
+msgstr[3] "%(counter)s منتجات"
+msgstr[4] "%(counter)s منتجاً"
+msgstr[5] "%(counter)s منتج"
