@@ -31,12 +31,16 @@ MESSAGE_TAGS = {
 # =========================
 # SECURITY
 # =========================
-SECRET_KEY = os.environ.get(
-    "SECRET_KEY",
-    "django-insecure-l40q_brdfgj9hqcn09(18vrbbwseai-j(gzwn=xfjjkl^h_ko6d"
-)
-
 DEBUG = os.environ.get("DEBUG", "True") == "True"
+
+# Production must set SECRET_KEY in the environment (.env on the VPS).
+# A throwaway key is only used for local development.
+SECRET_KEY = os.environ.get("SECRET_KEY")
+if not SECRET_KEY:
+    if DEBUG:
+        SECRET_KEY = "django-insecure-local-development-only"
+    else:
+        raise RuntimeError("SECRET_KEY environment variable is required when DEBUG is False.")
 
 ALLOWED_HOSTS = ["*"]
 
@@ -102,6 +106,7 @@ TEMPLATES = [
 
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+                "mainApp.context_processors.contact",
             ],
         },
     },
@@ -183,7 +188,8 @@ STATICFILES_DIRS = [
 ]
 
 STATIC_ROOT = BASE_DIR / "staticfiles"
-MEDIA_ROOT = BASE_DIR / "mediafiles"
+# Uploaded files: "media" on the VPS, "mediafiles" for local development.
+MEDIA_ROOT = BASE_DIR / os.environ.get("MEDIA_DIR", "mediafiles" if DEBUG else "media")
 
 
 # =========================
@@ -224,14 +230,36 @@ LOGOUT_REDIRECT_URL = "login"
 
 # =========================
 # CSRF / SESSION
-# Keep False in local development.
-# Change to True when using HTTPS in production.
 # =========================
-CSRF_COOKIE_SECURE = os.environ.get("CSRF_COOKIE_SECURE", "False") == "True"
-SESSION_COOKIE_SECURE = os.environ.get("SESSION_COOKIE_SECURE", "False") == "True"
 
 CSRF_TRUSTED_ORIGINS = [
     "https://meggaevents.com",
     "https://www.meggaevents.com",
     "https://meggaevents.muzaditechnologies.com",
 ]
+
+
+# =========================
+# HTTPS SECURITY (production only)
+# Local development runs over plain http, so these stay off when DEBUG is True.
+# =========================
+if not DEBUG:
+    SECURE_SSL_REDIRECT = True
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+
+    SECURE_HSTS_SECONDS = 31536000
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    SECURE_HSTS_PRELOAD = True
+
+    SECURE_CONTENT_TYPE_NOSNIFF = True
+    X_FRAME_OPTIONS = "DENY"
+
+    # Nginx terminates SSL and proxies requests to Gunicorn.
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
+
+# =========================
+# CONTACT
+# =========================
+CONTACT_WHATSAPP = os.environ.get("CONTACT_WHATSAPP", "971521136119")

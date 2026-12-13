@@ -288,9 +288,17 @@
                             <a href="tel:{{ product.supplier_phone }}" class="lux-btn lux-btn-outline">
                                 <i class="fa-solid fa-phone mr-2"></i> {% trans "Call Us" %}
                             </a>
-                        {% else %}
-                            <a href="tel:+971500000000" class="lux-btn lux-btn-outline">
+                        {% elif CONTACT_PHONE %}
+                            <a href="tel:{{ CONTACT_PHONE }}" class="lux-btn lux-btn-outline">
                                 <i class="fa-solid fa-phone mr-2"></i> {% trans "Call Us" %}
+                            </a>
+                        {% endif %}
+
+                        {% if CONTACT_WHATSAPP %}
+                            {% if LANGUAGE_CODE == "ar" and product.product_name_ar %}{% firstof product.product_name_ar as wa_name %}{% else %}{% firstof product.product_name as wa_name %}{% endif %}
+                            {% blocktrans asvar wa_text %}Hello, I'm interested in: {{ wa_name }}{% endblocktrans %}
+                            <a href="https://wa.me/{{ CONTACT_WHATSAPP }}?text={{ wa_text|urlencode }}%20{{ request.build_absolute_uri|urlencode }}" target="_blank" rel="noopener" class="lux-btn lux-btn-whatsapp">
+                                <i class="fa-brands fa-whatsapp mr-2"></i> {% trans "Ask on WhatsApp" %}
                             </a>
                         {% endif %}
                     </div>

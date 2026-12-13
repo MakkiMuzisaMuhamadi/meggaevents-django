@@ -144,6 +144,11 @@
                 <a href="{% url 'rentals_page' %}">{% trans "Rentals" %}</a>
                 <a href="{% url 'services_page' %}">{% trans "Services" %}</a>
                 <a href="{% url 'cart' %}" class="header-link">{% trans "Cart" %}</a>
+                {% if CONTACT_WHATSAPP %}
+                <a href="https://wa.me/{{ CONTACT_WHATSAPP }}" target="_blank" rel="noopener" class="header-link wa-link">
+                    <i class="fa-brands fa-whatsapp"></i> {% trans "WhatsApp" %}
+                </a>
+                {% endif %}
             </div>
 
             <!-- Right: Language + Icons -->
@@ -246,6 +251,13 @@
                     <a href="{% url 'wishlist' %}">{% trans "Wishlist" %}</a>
                     <a href="{% url 'search' %}">{% trans "Search" %}</a>
                 </div>
+                {% if CONTACT_WHATSAPP %}
+                <div>
+                    <h6>{% trans "Contact us" %}</h6>
+                    <a href="https://wa.me/{{ CONTACT_WHATSAPP }}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> {% trans "WhatsApp" %}</a>
+                    <a href="tel:{{ CONTACT_PHONE }}" dir="ltr"><i class="fa-solid fa-phone"></i> {{ CONTACT_PHONE }}</a>
+                </div>
+                {% endif %}
                 <div>
                     <h6>{% trans "Language" %}</h6>
                     <a href="{% url 'switch_language' 'ar' %}?next={{ request.get_full_path|urlencode }}">العربية</a>
@@ -280,7 +292,20 @@
                 {{ request.session.cart_items_count|default:0 }}
             </span>
         </a>
+
+        {% if CONTACT_WHATSAPP %}
+        <a href="https://wa.me/{{ CONTACT_WHATSAPP }}" target="_blank" rel="noopener" class="wa-nav-item">
+            <span class="nav-icon"><i class="fa-brands fa-whatsapp"></i></span>
+            <span class="nav-text">{% trans "WhatsApp" %}</span>
+        </a>
+        {% endif %}
     </div>
+
+    {% if CONTACT_WHATSAPP %}
+    <a href="https://wa.me/{{ CONTACT_WHATSAPP }}" target="_blank" rel="noopener" class="wa-float d-none d-md-flex" aria-label="{% trans 'Chat with us on WhatsApp' %}">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+    {% endif %}
 
     <!-- CART DRAWER -->
     <div class="cart-drawer-overlay" id="cartDrawerOverlay"></div>

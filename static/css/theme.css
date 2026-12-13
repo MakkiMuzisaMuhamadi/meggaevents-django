@@ -223,7 +223,7 @@ html body .mobile-bottom-nav .badge {
 }
 @media (min-width: 768px) {
     .site-footer { padding-bottom: 32px; }
-    .site-footer__grid { grid-template-columns: 2fr 1fr 1fr 1fr; }
+    .site-footer__grid { grid-template-columns: 2fr 1fr 1fr 1fr 1fr; }
     .site-footer__brand { grid-column: auto; }
 }
 /* the homepage already pads for the bottom nav */
@@ -693,3 +693,40 @@ html body .cart-qty-btn { background: var(--me-plum); color: #fff; }
 html body .cart-qty-btn:hover { background: var(--me-magenta); }
 html body .site-footer p { color: rgba(255, 255, 255, .78); }
 @media (min-width: 1024px) { .pg-pills { flex-wrap: wrap; overflow: visible; margin: 0 0 6px; padding: 0 0 14px; } }
+
+/* =========================================================
+   WHATSAPP
+   ========================================================= */
+html body .mega-desktop-links a.wa-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #e8f9ef;
+    color: #128c4a;
+}
+html body .mega-desktop-links a.wa-link:hover { background: #25d366; color: #fff; }
+html body .mega-desktop-links a.wa-link i { font-size: 16px; }
+
+html body .mobile-bottom-nav a.wa-nav-item .nav-icon i { color: #25d366; font-size: 20px; }
+
+.wa-float {
+    position: fixed;
+    bottom: 24px;
+    inset-inline-end: 24px;
+    z-index: 999;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    background: #25d366;
+    color: #fff;
+    font-size: 28px;
+    box-shadow: 0 12px 28px -10px rgba(18, 140, 74, .8);
+    transition: transform .2s ease;
+}
+.wa-float:hover { color: #fff; transform: scale(1.06); text-decoration: none; }
+
+html body .lux-btn-whatsapp { background: #25d366; color: #fff; border: 0; }
+html body .lux-btn-whatsapp:hover { background: #1ebe5b; color: #fff; }
+.site-footer a i { width: 18px; margin-inline-end: 6px; }

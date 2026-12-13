@@ -867,3 +867,15 @@ msgstr "المفضلة المحفوظة لديك"
 
 msgid "Results for \"%(query)s\""
 msgstr "نتائج البحث عن \"%(query)s\""
+
+msgid "Contact us"
+msgstr "تواصل معنا"
+
+msgid "Chat with us on WhatsApp"
+msgstr "تحدث معنا عبر واتساب"
+
+msgid "Ask on WhatsApp"
+msgstr "اسأل عبر واتساب"
+
+msgid "Hello, I'm interested in: %(wa_name)s"
+msgstr "مرحباً، أنا مهتم بـ: %(wa_name)s"
