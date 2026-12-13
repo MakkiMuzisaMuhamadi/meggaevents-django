@@ -69,25 +69,10 @@
 {% endblock %}
 
 {% block content %}
+{% url 'cart' as cart_url %}{% trans "Cart" as cart_label %}{% trans "Checkout" as title %}{% trans "Almost done. Add your details to place the order." as subtitle %}
+{% include "partials/page_hero.html" with title=title subtitle=subtitle icon="fa-solid fa-credit-card" theme="violet" crumb_url=cart_url crumb_label=cart_label %}
 
-<div class="container-fluid">
-    <div class="row px-xl-5">
-        <div class="col-12">
-            <nav class="breadcrumb bg-light mb-30">
-                <a class="breadcrumb-item text-dark" href="{% url 'index' %}">
-                    {% trans "Home" %}
-                </a>
-                <a class="breadcrumb-item text-dark" href="{% url 'cart' %}">
-                    {% trans "Cart" %}
-                </a>
-                <span class="breadcrumb-item active">
-                    {% trans "Checkout" %}
-                </span>
-            </nav>
-        </div>
-    </div>
-</div>
-
+<div class="pg-body checkout-page">
 <form action="{% url 'place_order' %}" method="post">
     {% csrf_token %}
 
@@ -285,4 +270,5 @@
     </div>
 </form>
 
+</div>
 {% endblock %}

@@ -1,0 +1,9 @@
+{% load i18n %}
+<form action="{% url 'product_search' %}" method="get" class="pg-search" role="search">
+    <i class="fa-solid fa-magnifying-glass pg-search__icon"></i>
+    <input type="search" name="q" class="pg-search__input" value="{{ query|default:'' }}"
+           placeholder="{% trans 'Search flowers, rentals, services, categories...' %}"
+           aria-label="{% trans 'Search' %}" autocomplete="off" required>
+    {% if item_type %}<input type="hidden" name="type" value="{{ item_type }}">{% endif %}
+    <button class="pg-search__btn" type="submit">{% trans "Search" %}</button>
+</form>

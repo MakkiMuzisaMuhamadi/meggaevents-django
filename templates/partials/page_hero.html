@@ -1,0 +1,34 @@
+{% load i18n %}
+{% comment %}
+Colourful header band used at the top of inner pages.
+Params: title (required), subtitle, eyebrow, icon (FA class), image (url),
+        crumb_url + crumb_label (optional middle breadcrumb),
+        theme (magenta | teal | violet | coral; default magenta).
+{% endcomment %}
+<section class="pg-hero pg-hero--{{ theme|default:'magenta' }}">
+    <span class="pg-hero__blob" aria-hidden="true"></span>
+    <div class="me-container pg-hero__inner">
+        <nav class="pg-crumbs" aria-label="{% trans 'Breadcrumb' %}">
+            <a href="{% url 'index' %}"><i class="fa-solid fa-house"></i> {% trans "Home" %}</a>
+            {% if crumb_url %}
+                <i class="fa-solid fa-chevron-right pg-crumbs__sep"></i>
+                <a href="{{ crumb_url }}">{{ crumb_label }}</a>
+            {% endif %}
+            <i class="fa-solid fa-chevron-right pg-crumbs__sep"></i>
+            <span aria-current="page">{{ title }}</span>
+        </nav>
+
+        <div class="pg-hero__row">
+            {% if image %}
+                <img class="pg-hero__thumb" src="{{ image }}" alt="">
+            {% elif icon %}
+                <span class="pg-hero__icon"><i class="{{ icon }}"></i></span>
+            {% endif %}
+            <div class="pg-hero__text">
+                {% if eyebrow %}<span class="pg-hero__eyebrow">{{ eyebrow }}</span>{% endif %}
+                <h1 class="pg-hero__title">{{ title }}</h1>
+                {% if subtitle %}<p class="pg-hero__subtitle">{{ subtitle }}</p>{% endif %}
+            </div>
+        </div>
+    </div>
+</section>

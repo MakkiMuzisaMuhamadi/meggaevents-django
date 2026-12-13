@@ -22,6 +22,12 @@
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/2.1.5/jquery.fancybox.min.css" media="screen">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+
     <style>
         html[dir="rtl"] body {
             direction: rtl;
@@ -192,11 +198,13 @@
     <div id="mySidenav" class="sidenav">
         <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
 
-        <a href="{% url 'index' %}">{% trans "Home" %}</a>
-        <a href="{% url 'flowers_page' %}" class="header-link">{% trans "Flowers" %}</a>
-        <a href="{% url 'rentals_page' %}" class="header-link">{% trans "Rentals" %}</a>
-        <a href="{% url 'services_page' %}" class="header-link">{% trans "Services" %}</a>
-        <a href="{% url 'wishlist' %}">{% trans "Wishlist" %}</a>
+        <span class="sidenav-brand">Mega Events</span>
+        <a href="{% url 'index' %}"><i class="fa-solid fa-house"></i> {% trans "Home" %}</a>
+        <a href="{% url 'flowers_page' %}" class="header-link"><i class="fa-solid fa-seedling"></i> {% trans "Flowers" %}</a>
+        <a href="{% url 'rentals_page' %}" class="header-link"><i class="fa-solid fa-tent"></i> {% trans "Rentals" %}</a>
+        <a href="{% url 'services_page' %}" class="header-link"><i class="fa-solid fa-wand-magic-sparkles"></i> {% trans "Services" %}</a>
+        <a href="{% url 'search' %}"><i class="fa-solid fa-magnifying-glass"></i> {% trans "Search" %}</a>
+        <a href="{% url 'wishlist' %}"><i class="fa-regular fa-heart"></i> {% trans "Wishlist" %}</a>
 
         {% if categories %}
         <a href="javascript:void(0)" class="dropdown-toggle" onclick="toggleDropdown('categoryDropdown')">
@@ -218,6 +226,37 @@
     </div>
 
     {% block content %}{% endblock %}
+
+    <footer class="site-footer">
+        <div class="me-container">
+            <div class="site-footer__grid">
+                <div class="site-footer__brand">
+                    <span class="site-footer__logo">Mega Events</span>
+                    <p>{% trans "Flowers, party rentals and event services in Dubai and across the UAE." %}</p>
+                </div>
+                <div>
+                    <h6>{% trans "Shop" %}</h6>
+                    <a href="{% url 'flowers_page' %}">{% trans "Flowers" %}</a>
+                    <a href="{% url 'rentals_page' %}">{% trans "Rentals" %}</a>
+                    <a href="{% url 'services_page' %}">{% trans "Services" %}</a>
+                </div>
+                <div>
+                    <h6>{% trans "Your account" %}</h6>
+                    <a href="{% url 'cart' %}">{% trans "Cart" %}</a>
+                    <a href="{% url 'wishlist' %}">{% trans "Wishlist" %}</a>
+                    <a href="{% url 'search' %}">{% trans "Search" %}</a>
+                </div>
+                <div>
+                    <h6>{% trans "Language" %}</h6>
+                    <a href="{% url 'switch_language' 'ar' %}?next={{ request.get_full_path|urlencode }}">العربية</a>
+                    <a href="{% url 'switch_language' 'en' %}?next={{ request.get_full_path|urlencode }}">English</a>
+                </div>
+            </div>
+            <div class="site-footer__bottom">
+                © {% now "Y" %} Mega Events. {% trans "All rights reserved." %}
+            </div>
+        </div>
+    </footer>
 
     <div class="mobile-bottom-nav d-md-none">
         <a href="{% url 'index' %}">

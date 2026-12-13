@@ -1,0 +1,20 @@
+{% load i18n %}
+{% comment %}Responsive product grid. Params: products, empty_icon, empty_title, empty_text, empty_url, empty_label{% endcomment %}
+{% if products %}
+<div class="pg-grid">
+    {% for product in products %}
+    <div class="pg-grid__item">
+        {% include "partials/product_card.html" with product=product %}
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="mega-empty-state">
+    <div class="mega-empty-icon"><i class="{{ empty_icon|default:'fa-solid fa-box-open' }}"></i></div>
+    <h4>{% if empty_title %}{{ empty_title }}{% else %}{% trans "No products found" %}{% endif %}</h4>
+    <p>{% if empty_text %}{{ empty_text }}{% else %}{% trans "Please check again later." %}{% endif %}</p>
+    <a href="{% if empty_url %}{{ empty_url }}{% else %}{% url 'index' %}{% endif %}" class="mega-empty-btn">
+        {% if empty_label %}{{ empty_label }}{% else %}{% trans "Back Home" %}{% endif %}
+    </a>
+</div>
+{% endif %}

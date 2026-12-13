@@ -1,69 +1,39 @@
 {% extends 'base.html' %}
 {% load static %}
-{% load humanize %}
 {% load i18n %}
 
-{% block title %}
-    {% if LANGUAGE_CODE == "ar" and category.name_ar %}
-        {{ category.name_ar }} | {% trans "Mega Events" %}
-    {% else %}
-        {{ category.name }} | {% trans "Mega Events" %}
-    {% endif %}
-{% endblock %}
+{% block title %}{% if LANGUAGE_CODE == "ar" and category.name_ar %}{{ category.name_ar }}{% else %}{{ category.name }}{% endif %} | {% trans "Mega Events" %}{% endblock %}
 
 {% block content %}
+{% if LANGUAGE_CODE == "ar" and category.name_ar %}{% firstof category.name_ar as cat_name %}{% else %}{% firstof category.name as cat_name %}{% endif %}
+{% with count=products|length %}
+{% blocktrans count counter=count asvar items_label %}{{ counter }} item{% plural %}{{ counter }} items{% endblocktrans %}
+{% trans "Category" as eyebrow %}
+{% include "partials/page_hero.html" with title=cat_name subtitle=items_label eyebrow=eyebrow image=category.image.url theme="magenta" %}
+{% endwith %}
 
-<div class="container py-4">
-    <nav class="breadcrumb bg-light mb-4">
-        <a class="breadcrumb-item text-dark" href="{% url 'index' %}">
-            {% trans "Home" %}
-        </a>
-
-        <span class="breadcrumb-item active">
-            {% if LANGUAGE_CODE == "ar" and category.name_ar %}
-                {{ category.name_ar }}
-            {% else %}
-                {{ category.name }}
-            {% endif %}
-        </span>
-    </nav>
-
-    <div class="home-section-head compact-head mb-4">
-        <div class="home-section-head__content">
-            <h2 class="home-section-head__title">
-                {% if LANGUAGE_CODE == "ar" and category.name_ar %}
-                    {{ category.name_ar }}
-                {% else %}
-                    {{ category.name }}
-                {% endif %}
-            </h2>
-        </div>
-    </div>
-
-    {% if products %}
-    <div class="product_section_2">
-        <div class="row product-grid-row">
-            {% for product in products %}
-            <div class="col-6 col-md-4 col-lg-3 product-grid-col">
-                {% include "partials/product_card.html" with product=product %}
-            </div>
+<div class="pg-body">
+    <div class="me-container">
+        {% if categories|length > 1 %}
+        <div class="pg-pills" aria-label="{% trans 'Categories' %}">
+            {% for c in categories %}
+            <a href="{% url 'category_products' c.id %}" class="pg-pill {% if c.id == category.id %}is-active{% endif %}">
+                {% if LANGUAGE_CODE == "ar" and c.name_ar %}{{ c.name_ar }}{% else %}{{ c.name }}{% endif %}
+            </a>
             {% endfor %}
         </div>
-    </div>
-    {% else %}
-    <div class="mega-empty-state">
-        <div class="mega-empty-icon">
-            <i class="fa-solid fa-box-open"></i>
-        </div>
+        {% endif %}
 
-        <h4>{% trans "No products found" %}</h4>
-        <p>{% trans "Please check again later." %}</p>
-
-        <a href="{% url 'index' %}" class="mega-empty-btn">
-            {% trans "Back Home" %}
-        </a>
+        {% include "partials/product_grid.html" with products=products %}
     </div>
-    {% endif %}
 </div>
+{% endblock %}
 
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    var active = document.querySelector(".pg-pill.is-active");
+    if (active) active.scrollIntoView({ block: "nearest", inline: "center" });
+});
+</script>
 {% endblock %}

@@ -1,8 +1,9 @@
 {% extends 'base.html' %}
+{% load i18n %}
 {% load static %}
 {% load humanize %}
 
-{% block title %}Your Cart | MeggaEvents{% endblock %}
+{% block title %}{% trans "Shopping Cart" %} | {% trans "Mega Events" %}{% endblock %}
 
 {% block extra_css %}
 <style>
@@ -104,7 +105,7 @@
 }
 
 .cart-item-name:hover {
-    color: #c6a46a;
+    color: #d6246e;
     text-decoration: none;
 }
 
@@ -157,7 +158,7 @@
     align-items: center;
     gap: 8px;
     background: #fff;
-    border: 1px solid #eadfce;
+    border: 1px solid #f0e4ea;
     border-radius: 999px;
     padding: 6px 8px;
 }
@@ -178,7 +179,7 @@
 }
 
 .cart-qty-btn:hover {
-    background: #c6a46a;
+    background: #d6246e;
     color: #111;
 }
 
@@ -202,7 +203,7 @@
     min-height: 42px;
     padding: 10px 14px;
     border-radius: 12px;
-    border: 1px solid #eadfce;
+    border: 1px solid #f0e4ea;
     background: #fff;
     color: #9a3030;
     font-weight: 700;
@@ -297,14 +298,14 @@
 }
 
 .cart-btn-main:hover {
-    background: #c6a46a;
+    background: #d6246e;
     color: #111 !important;
 }
 
 .cart-btn-outline {
-    background: #f7efe4;
+    background: #fdeef3;
     color: #111 !important;
-    border: 1px solid #eadfce;
+    border: 1px solid #f0e4ea;
 }
 
 .cart-btn-outline:hover {
@@ -321,7 +322,7 @@
     width: 92px;
     height: 92px;
     border-radius: 50%;
-    background: #f7efe4;
+    background: #fdeef3;
     color: #111;
     display: inline-flex;
     align-items: center;
@@ -477,17 +478,10 @@
 {% endblock %}
 
 {% block content %}
-<div class="cart-page-wrap">
-    <div class="container">
-        <div class="cart-breadcrumb-wrap">
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb cart-breadcrumb">
-                    <li class="breadcrumb-item"><a href="{% url 'index' %}">Home</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">Shopping Cart</li>
-                </ol>
-            </nav>
-        </div>
-
+{% trans "Shopping Cart" as title %}{% trans "Review your items before checkout" as subtitle %}
+{% include "partials/page_hero.html" with title=title subtitle=subtitle icon="fa-solid fa-bag-shopping" theme="magenta" %}
+<div class="cart-page-wrap pg-body">
+    <div class="me-container">
         {% if messages %}
         <div class="cart-alert">
             {% for message in messages %}

@@ -14,8 +14,19 @@
 {% block content %}
 
 <div class="lux-product-page">
+    <div class="me-container">
+        <nav class="pg-crumbs pg-crumbs--dark" aria-label="{% trans 'Breadcrumb' %}">
+            <a href="{% url 'index' %}"><i class="fa-solid fa-house"></i> {% trans "Home" %}</a>
+            {% if product.category %}
+            <i class="fa-solid fa-chevron-right pg-crumbs__sep"></i>
+            <a href="{% url 'category_products' product.category.id %}">{% if LANGUAGE_CODE == "ar" and product.category.name_ar %}{{ product.category.name_ar }}{% else %}{{ product.category.name }}{% endif %}</a>
+            {% endif %}
+            <i class="fa-solid fa-chevron-right pg-crumbs__sep"></i>
+            <span aria-current="page">{% if LANGUAGE_CODE == "ar" and product.product_name_ar %}{{ product.product_name_ar }}{% else %}{{ product.product_name }}{% endif %}</span>
+        </nav>
+    </div>
 
-    <div class="container lux-product-section">
+    <div class="me-container lux-product-section">
         <div class="row align-items-start">
 
             <div class="col-lg-6 mb-4">
@@ -297,19 +308,14 @@
         </div>
     </div>
 
-    <div class="container pb-5">
+    <div class="me-container pb-5">
         {% if similar_products %}
-        <div class="luxury-section-head mb-4">
-            <span class="luxury-mini">{% trans "More To Explore" %}</span>
-            <h2 class="luxury-title">{% trans "You May Also Like" %}</h2>
-        </div>
-
-        <div class="product_section_2">
-            <div class="row product-grid-row">
+        <div class="pg-block">
+            <span class="me-eyebrow">{% trans "More To Explore" %}</span>
+            <h2 class="pg-block__title">{% trans "You May Also Like" %}</h2>
+            <div class="me-rail pg-rail">
                 {% for item in similar_products %}
-                <div class="col-6 col-md-4 col-lg-3 product-grid-col">
-                    {% include "partials/product_card.html" with product=item %}
-                </div>
+                <div class="me-rail__item">{% include "partials/product_card.html" with product=item %}</div>
                 {% endfor %}
             </div>
         </div>

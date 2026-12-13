@@ -758,3 +758,112 @@ msgstr[2] "منتجان"
 msgstr[3] "%(counter)s منتجات"
 msgstr[4] "%(counter)s منتجاً"
 msgstr[5] "%(counter)s منتج"
+
+msgid "All"
+msgstr "كل"
+
+msgid "All rights reserved."
+msgstr "جميع الحقوق محفوظة."
+
+msgid "Almost done. Add your details to place the order."
+msgstr "اقتربت! أضف بياناتك لإتمام الطلب."
+
+msgid "Back Home"
+msgstr "العودة للرئيسية"
+
+msgid "Back to the store"
+msgstr "العودة إلى المتجر"
+
+msgid "Billing Address"
+msgstr "عنوان الفاتورة"
+
+msgid "Bounce castles, party equipment, decor items, and event essentials."
+msgstr "نطاطات ومعدات حفلات وقطع ديكور ومستلزمات المناسبات."
+
+msgid "Breadcrumb"
+msgstr "مسار التنقل"
+
+msgid "Category"
+msgstr "القسم"
+
+msgid "Collection"
+msgstr "مجموعة"
+
+msgid "Decoration, setup, sound, entertainment, and event support services."
+msgstr "خدمات الديكور والتجهيز والصوت والترفيه ودعم المناسبات."
+
+msgid "Elegant flowers for gifts, weddings, parties, and special moments."
+msgstr "زهور أنيقة للهدايا والأعراس والحفلات واللحظات المميزة."
+
+msgid "Featured"
+msgstr "مميز"
+
+msgid "Find flowers, rentals and event services"
+msgstr "ابحث عن الزهور والتأجير وخدمات المناسبات"
+
+msgid "First Name"
+msgstr "الاسم الأول"
+
+msgid "Flowers, party rentals and event services in Dubai and across the UAE."
+msgstr ""
+"زهور وتأجير مستلزمات الحفلات وخدمات المناسبات في دبي وجميع أنحاء الإمارات."
+
+msgid "Fresh flowers, rentals, and services recently added."
+msgstr "زهور طازجة ومنتجات تأجير وخدمات أضيفت حديثاً."
+
+msgid "Invalid username or password"
+msgstr "اسم المستخدم أو كلمة المرور غير صحيحة"
+
+msgid "Language"
+msgstr "اللغة"
+
+msgid "Most ordered flowers, rentals, and event services."
+msgstr "الزهور والتأجير والخدمات الأكثر طلباً."
+
+msgid "No products found"
+msgstr "لا توجد منتجات"
+
+msgid "No products found in this section yet."
+msgstr "لا توجد منتجات في هذا القسم حالياً."
+
+msgid "Password"
+msgstr "كلمة المرور"
+
+msgid "Please check again later."
+msgstr "يرجى المحاولة لاحقاً."
+
+msgid "Popular choices customers are currently loving."
+msgstr "اختيارات رائجة يحبها العملاء الآن."
+
+msgid "Premium flowers, rentals, and services for special occasions."
+msgstr "زهور وتأجير وخدمات فاخرة للمناسبات الخاصة."
+
+msgid "Review your items before checkout"
+msgstr "راجع منتجاتك قبل إتمام الطلب"
+
+msgid "Select event date and venue. Contact details are added at checkout."
+msgstr "اختر تاريخ ومكان المناسبة. تُضاف بيانات التواصل عند إتمام الطلب."
+
+msgid "Shop"
+msgstr "تسوق"
+
+msgid "Shopping Cart"
+msgstr "سلة التسوق"
+
+msgid "Sign In"
+msgstr "تسجيل الدخول"
+
+msgid "Username"
+msgstr "اسم المستخدم"
+
+msgid "Welcome back. Sign in to manage your store."
+msgstr "مرحباً بعودتك. سجّل الدخول لإدارة متجرك."
+
+msgid "Your account"
+msgstr "حسابك"
+
+msgid "Your saved favourites"
+msgstr "المفضلة المحفوظة لديك"
+
+msgid "Results for \"%(query)s\""
+msgstr "نتائج البحث عن \"%(query)s\""

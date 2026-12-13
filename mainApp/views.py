@@ -14,7 +14,7 @@ from django.template.loader import render_to_string
 from django.utils import timezone
 from django.utils.dateparse import parse_date, parse_time
 from django.utils.html import strip_tags
-from django.utils.translation import get_language
+from django.utils.translation import get_language, gettext as _
 
 from mainApp.models import (
     ClientLogo,
@@ -186,16 +186,16 @@ def index(request):
 def product_section_list(request, section):
     section_map = {
         "newproducts": {
-            "title": "New Arrivals",
-            "description": "Fresh flowers, rentals, and services recently added.",
+            "title": _("New Arrivals"),
+            "description": _("Fresh flowers, rentals, and services recently added."),
             "queryset": Products.objects.filter(
                 is_active=True,
                 is_out_of_stock=False,
             ).order_by("-added_at"),
         },
         "featured_flowers": {
-            "title": "Featured Flowers",
-            "description": "Elegant flowers for gifts, weddings, parties, and special moments.",
+            "title": _("Featured Flowers"),
+            "description": _("Elegant flowers for gifts, weddings, parties, and special moments."),
             "queryset": Products.objects.filter(
                 featured_flowers=True,
                 item_type="SALE",
@@ -204,8 +204,8 @@ def product_section_list(request, section):
             ),
         },
         "rental_items": {
-            "title": "Rental Items",
-            "description": "Bounce castles, party equipment, decor items, and event essentials.",
+            "title": _("Rental Items"),
+            "description": _("Bounce castles, party equipment, decor items, and event essentials."),
             "queryset": Products.objects.filter(
                 rental_items=True,
                 item_type="RENTAL",
@@ -214,8 +214,8 @@ def product_section_list(request, section):
             ),
         },
         "event_services": {
-            "title": "Event Services",
-            "description": "Decoration, setup, sound, entertainment, and event support services.",
+            "title": _("Event Services"),
+            "description": _("Decoration, setup, sound, entertainment, and event support services."),
             "queryset": Products.objects.filter(
                 event_services=True,
                 item_type="SERVICE",
@@ -224,8 +224,8 @@ def product_section_list(request, section):
             ),
         },
         "luxury_packages": {
-            "title": "Luxury Packages",
-            "description": "Premium flowers, rentals, and services for special occasions.",
+            "title": _("Luxury Packages"),
+            "description": _("Premium flowers, rentals, and services for special occasions."),
             "queryset": Products.objects.filter(
                 luxury_packages=True,
                 is_active=True,
@@ -233,8 +233,8 @@ def product_section_list(request, section):
             ),
         },
         "topsales": {
-            "title": "Top Orders",
-            "description": "Most ordered flowers, rentals, and event services.",
+            "title": _("Top Orders"),
+            "description": _("Most ordered flowers, rentals, and event services."),
             "queryset": Products.objects.filter(
                 topsales=True,
                 is_active=True,
@@ -242,8 +242,8 @@ def product_section_list(request, section):
             ),
         },
         "trending": {
-            "title": "Trending Now",
-            "description": "Popular choices customers are currently loving.",
+            "title": _("Trending Now"),
+            "description": _("Popular choices customers are currently loving."),
             "queryset": Products.objects.filter(
                 trending=True,
                 is_active=True,
@@ -261,6 +261,15 @@ def product_section_list(request, section):
         "section_key": section,
         "section_title": config["title"],
         "section_description": config["description"],
+        "section_icon": {
+            "newproducts": "fa-solid fa-bolt",
+            "featured_flowers": "fa-solid fa-seedling",
+            "rental_items": "fa-solid fa-tent",
+            "event_services": "fa-solid fa-wand-magic-sparkles",
+            "luxury_packages": "fa-solid fa-crown",
+            "topsales": "fa-solid fa-fire",
+            "trending": "fa-solid fa-arrow-trend-up",
+        }.get(section, "fa-solid fa-star"),
         "products": config["queryset"].select_related("category"),
         "categories": Categories.objects.filter(is_active=True),
     }
